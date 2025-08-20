@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Bootstrap Example</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#statsTable').DataTable({
+        "pageLength": 10
+      });
+      $('#statsTable tbody').on('click', 'tr', function() {
+        // Toggle 'highlight' class on clicked row
+        $(this).toggleClass('highlight');
+      });
+    });
+  </script>
+</head>
+<style>
+  body {
+    background-color: #f8f9fa;
+  }
+  .navbar {
+    background-color: black;
+    border-color: #343a40;
+  }
+  .navbar-brand {
+    color: #ffffff;
+    font-weight: bold;
+  }
+  .navbar-nav li a {
+    color: #6c757d;
+  }
+  .navbar-nav li.active a {
+    color: #ffffff;
+  }
+  .custom-panel {
+    background-color: #ffffff;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+  }
+  .panel-header {
+    background-color: #343a40;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }
+  .btn-play-now, .btn-delete {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .btn-play-now {
+    background-color: #28a745;
+    color: #ffffff;
+  }
+  .btn-play-now:hover {
+    background-color: #218838;
+  }
+  .btn-delete {
+    background-color: #dc3545;
+    color: #ffffff;
+  }
+  .btn-delete:hover {
+    background-color: #c82333;
+  }
+  .form-border {
+  border: 1px solid #e9ecef;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  background-color: #f8f9fa;
+}
+</style>
+<body>
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <a class="navbar-brand" href="#">WebSiteName</a>
+    </div>
+    <ul class="nav navbar-nav">
+      <li class="active"><a href="/">Home</a></li>
+      <li><a href="/addmatch">AddMatch</a></li>
+      <li><a href="/addsquad">AddSquad</a></li>
+      <li><a href="#">Page 3</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="container-fluid">
+  <div class="panel panel-default">
+    <div class="panel-heading" >
+      Panel Heading
+    </div>
+    <div class="panel-body">
+      <table id="statsTable" class="table table-striped">
+          <thead>
+        <tr>
+          <th>player1</th>
+          <th>player2</th>
+          <th>player3</th>
+          <th>player4</th>
+          <th>player5</th>
+          <th>player6</th>
+          <th>player7</th>
+          <th>player8</th>
+          <th>player9</th>
+          <th>player10</th>
+          <th>player11</th>
+          <th>Percentage</th>
+        </tr>
+          </thead>
+      <tbody>
+      {% for team in validcombinations %}
+<tr>
+  {% for player in team[:11] %}
+  <td>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span>{{ player.playername }}</span>
+      <button 
+        style="
+          background-color: {% if player.percentage >= 8 %}skyblue
+                            {% elif player.percentage >= 7 %}green
+                            {% elif player.percentage >= 6.5 %}yellow
+                            {% else %}red{% endif %};
+          color: white;
+          border: none;
+          padding: 5px 10px;
+          border-radius: 5px;
+          cursor: pointer;
+        ">
+        {{ player.percentage }}
+      </button>
+    </div>
+  </td>
+  {% endfor %}
+  <td>{{ team[11] }}</td> <!-- Keep the last column unchanged -->
+</tr>
+{% endfor %}
+      </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dream11 Fantasy Teams</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bootstrap 4 -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle, #1e1e2f 20%, #12121c 100%);
+      color: #fff;
+    }
+
+    .navbar {
+      background-color: #111;
+      border-bottom: 2px solid #ff004f;
+      margin-bottom: 20px;
+    }
+
+    .navbar-brand, .nav-link {
+      color: #f8f9fa !important;
+    }
+
+    .header-section {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header-section h2 {
+      font-weight: normal;
+      color: #ffffff;
+    }
+
+    .team-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      height: 100%;
+    }
+
+    .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(255, 0, 79, 0.4);
+    }
+
+    .player-name {
+      border-radius: 6px;
+      padding: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-weight: normal;
+    }
+
+    .player-name.gk {
+      background-color: rgba(255, 215, 0, 0.2);
+    }
+
+    .player-name.def {
+      background-color: rgba(70, 130, 180, 0.2);
+    }
+
+    .player-name.mid {
+      background-color: rgba(50, 205, 50, 0.2);
+    }
+
+    .player-name.st {
+      background-color: rgba(255, 69, 0, 0.2);
+    }
+
+    .captain {
+      color: #ff004f;
+      font-weight: bold;
+    }
+
+    .vicecaptain {
+      color: #00ffff;
+      font-weight: bold;
+    }
+
+    .team-info {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+      text-align: right;
+      color: #ccc;
+    }
+
+    .container-fluid {
+      padding: 0 15px;
+      max-width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .col-lg-2 {
+        flex: 0 0 50%;
+        max-width: 50%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><i class="fas fa-dragon"></i> Dream11 Pro</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/addmatch">Add Match</a></li>
+        <li class="nav-item"><a class="nav-link" href="/addsquad">Add Squad</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid px-3">
+  <div class="header-section">
+    <h2><i class="fas fa-users"></i> Dream11 Team Combinations</h2>
+  </div>
+
+  <div class="row no-gutters d-flex justify-content-center">
+    {% for team in validcombinations %}
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 p-1">
+        <div class="team-card">
+          {# --- Role Sorting without {% do %} --- #}
+          {% set ns = namespace(gks=[], defs=[], mids=[], sts=[]) %}
+          {% for player in team[0:11] %}
+            {% if player.role == 'GK' %}
+              {% set _ = ns.gks.append(player) %}
+            {% elif player.role == 'DEF' %}
+              {% set _ = ns.defs.append(player) %}
+            {% elif player.role == 'MID' %}
+              {% set _ = ns.mids.append(player) %}
+            {% elif player.role == 'ST' %}
+              {% set _ = ns.sts.append(player) %}
+            {% endif %}
+          {% endfor %}
+          {% set sorted_players = ns.gks + ns.defs + ns.mids + ns.sts %}
+
+          {% for player in sorted_players %}
+            <div class="player-name {{ player.role|lower }}">
+              {{ player.playername }}
+              {% if player.playername == team[11].playername %}
+                <span class="captain"> (C)</span>
+              {% endif %}
+              {% if player.playername == team[12].playername %}
+                <span class="vicecaptain"> (VC)</span>
+              {% endif %}
+            </div>
+          {% endfor %}
+
+          <div class="team-info">
+            <i class="fas fa-percent"></i> Total %: {{ team[13] }}
+            <i class="fas fa-percent"></i> CAP : {{ team[11] }}
+            <i class="fas fa-percent"></i> VC: {{ team[12] }}
+          </div>
+        </div>
+      </div>
+      {% if loop.index % 6 == 0 %}
+        </div><div class="row no-gutters d-flex justify-content-center">
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+</body>
+</html>

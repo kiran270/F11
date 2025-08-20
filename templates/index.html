@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Matches</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle, #1e1e2f 20%, #12121c 100%);
+      color: #fff;
+      padding: 0;
+      margin: 0;
+    }
+
+    .navbar {
+      background-color: #111;
+      border-bottom: 2px solid #ff004f;
+      margin-bottom: 30px;
+    }
+
+    .navbar-brand, .nav-link {
+      color: #f8f9fa !important;
+    }
+
+    .panel-modern {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+      margin-bottom: 30px;
+    }
+
+    .panel-heading {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #ff4081;
+    }
+
+    .match-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .match-teams {
+      font-weight: 500;
+      text-align: center;
+      flex: 1;
+    }
+
+    .match-actions {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .scroll-area {
+      max-height: 550px;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .container {
+      max-width: 900px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="fas fa-dragon"></i> Dream11 Pro</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/addmatch">Add Match</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="panel-modern">
+    <div class="panel-heading">Manage Matches</div>
+    <div class="scroll-area">
+      {% for match in matches %}
+        <div class="match-card">
+          <div class="match-teams">
+            {{ match.team1 }} <strong>vs</strong> {{ match.team2 }}
+          </div>
+          <div class="match-actions">
+            <form action="/matchpage" method="post">
+              <input type="hidden" name="matchid" value="{{ match.uniqueid }}">
+              <button type="submit" class="btn btn-success"><i class="fas fa-play"></i> Play</button>
+            </form>
+            <form action="/deletematch" method="post">
+              <input type="hidden" name="matchid" value="{{ match.uniqueid }}">
+              <button type="submit" class="btn btn-danger"><i class="fas fa-trash"></i> Delete</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

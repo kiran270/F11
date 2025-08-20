@@ -1,0 +1,368 @@
+{
+  "n50": [
+    {
+      "Stock Name": "ITC",
+      "Group": "OTHERS",
+      "Column2": "ITC",
+      "FMCG": 32,
+      "Consumption": 9
+    },
+    {
+      "Stock Name": "Hindustan Unilever",
+      "Group": "OTHERS",
+      "Column2": "HINDUNILVR",
+      "FMCG": 23,
+      "Consumption": 12
+    },
+    {
+      "Stock Name": "Nestle India",
+      "Group": "OTHERS",
+      "Column2": "NESTLEIND",
+      "FMCG": 8,
+      "Consumption": 4
+    },
+    {
+      "Stock Name": "Britannia Industries",
+      "Group": "OTHERS",
+      "Column2": "BRITANNIA",
+      "FMCG": 6,
+      "Consumption": 2
+    },
+    {
+      "Stock Name": "HDFC Bank",
+      "Group": "FINSERVE",
+      "Column2": "HDFCBANK",
+      "Banknifty": 26,
+      "Finserv": 24,
+      "PVTBank": 27,
+      "ServiceSector": 9,
+      "Fin25_50": 25
+    },
+    {
+      "Stock Name": "Housing Development Fin",
+      "Group": "FINSERVE",
+      "Column2": "HDFC",
+      "Finserv": 19,
+      "ServiceSector": 5,
+      "Fin25_50": 10
+    },
+    {
+      "Stock Name": "ICICI Bank",
+      "Group": "FINSERVE",
+      "Column2": "ICICIBANK",
+      "Banknifty": 23,
+      "Finserv": 15,
+      "PVTBank": 21,
+      "ServiceSector": 7,
+      "Fin25_50": 14
+    },
+    {
+      "Stock Name": "Kotak Mahindra Bank",
+      "Group": "FINSERVE",
+      "Column2": "KOTAKBANK",
+      "Banknifty": 11,
+      "Finserv": 10,
+      "PVTBank": 13,
+      "ServiceSector": 4,
+      "Fin25_50": 9
+    },
+    {
+      "Stock Name": "Axis Bank",
+      "Group": "FINSERVE",
+      "Column2": "AXISBANK",
+      "Banknifty": 11,
+      "Finserv": 7,
+      "PVTBank": 15,
+      "Fin25_50": 6
+    },
+    {
+      "Stock Name": "State Bank of India",
+      "Group": "FINSERVE",
+      "Column2": "SBIN",
+      "Banknifty": 11,
+      "Finserv": 6,
+      "ServiceSector": 6,
+      "Fin25_50": 11
+    },
+    {
+      "Stock Name": "Bajaj Finance",
+      "Group": "FINSERVE",
+      "Column2": "BAJFINANCE",
+      "Finserv": 4,
+      "ServiceSector": 5,
+      "Fin25_50": 10
+    },
+    {
+      "Stock Name": "Bajaj Finserv",
+      "Group": "FINSERVE",
+      "Column2": "BAJAJFINSV",
+      "Finserv": 3,
+      "ServiceSector": 3,
+      "Fin25_50": 6
+    },
+    {
+      "Stock Name": "SBI Life Insurance",
+      "Group": "FINSERVE",
+      "Column2": "SBILIFE",
+      "Finserv": 1,
+      "Fin25_50": 3
+    },
+    {
+      "Stock Name": "HDFC Life Insurance",
+      "Group": "FINSERVE",
+      "Column2": "HDFCLIFE",
+      "Finserv": 1,
+      "Fin25_50": 3
+    },
+    {
+      "Stock Name": "Indusind Bank",
+      "Group": "FINSERVE",
+      "Column2": "INDUSINDBK",
+      "Banknifty": 6,
+      "PVTBank": 13
+    },
+    {
+      "Stock Name": "Tata Consultancy Services",
+      "Group": "OTHERS",
+      "Column2": "TCS",
+      "IT": 30,
+      "ServiceSector": 12
+    },
+    {
+      "Stock Name": "Infosys",
+      "Group": "OTHERS",
+      "Column2": "INFY",
+      "IT": 22,
+      "ServiceSector": 6
+    },
+    {
+      "Stock Name": "HCL Technologies",
+      "Group": "OTHERS",
+      "Column2": "HCLTECH",
+      "IT": 10
+    },
+    {
+      "Stock Name": "Tech Mahindra",
+      "Group": "OTHERS",
+      "Column2": "TECHM",
+      "IT": 9
+    },
+    {
+      "Stock Name": "Wipro Ltd.",
+      "Group": "OTHERS",
+      "Column2": "WIPRO",
+      "IT": 9
+    },
+    {
+      "Stock Name": "Maruti Suzuki",
+      "Group": "OTHERS",
+      "Column2": "MARUTI",
+      "Auto": 25,
+      "Consumption": 6
+    },
+    {
+      "Stock Name": "Mahindra & Mahindra",
+      "Group": "OTHERS",
+      "Column2": "M&M",
+      "Auto": 14,
+      "Consumption": 4
+    },
+    {
+      "Stock Name": "Bajaj Auto",
+      "Group": "OTHERS",
+      "Column2": "BAJAJ-AUTO",
+      "Auto": 11,
+      "Consumption": 3
+    },
+    {
+      "Stock Name": "Hero MotoCorp",
+      "Group": "OTHERS",
+      "Column2": "HEROMOTOCO",
+      "Auto": 9,
+      "Consumption": 1
+    },
+    {
+      "Stock Name": "Tata Motors",
+      "Group": "OTHERS",
+      "Column2": "TATAMOTORS",
+      "Auto": 8
+    },
+    {
+      "Stock Name": "Eicher Motors",
+      "Group": "OTHERS",
+      "Column2": "EICHERMOT",
+      "Auto": 8,
+      "Infra": 3,
+      "Consumption": 2
+    },
+    {
+      "Stock Name": "Sun Pharmaceutical Industries",
+      "Group": "OTHERS",
+      "Column2": "SUNPHARMA",
+      "Pharma": 24,
+      "HealthCare": 22
+    },
+    {
+      "Stock Name": "Dr Reddys Laboratories",
+      "Group": "OTHERS",
+      "Column2": "DRREDDY",
+      "Pharma": 17,
+      "HealthCare": 7
+    },
+    {
+      "Stock Name": "Cipla Ltd.",
+      "Group": "OTHERS",
+      "Column2": "CIPLA",
+      "Pharma": 11,
+      "HealthCare": 9
+    },
+    {
+      "Stock Name": "Divis Laboratories",
+      "Group": "OTHERS",
+      "Column2": "DIVISLAB",
+      "Pharma": 11,
+      "HealthCare": 10
+    },
+    {
+      "Stock Name": "Reliance Industries Ltd",
+      "Group": "INFRA",
+      "Column2": "RELIANCE",
+      "Energy": 31,
+      "Infra": 19,
+      "Commodities": 9,
+      "Oil&Gas": 63
+    },
+    {
+      "Stock Name": "NTPC Limited",
+      "Group": "INFRA",
+      "Column2": "NTPC",
+      "Energy": 13,
+      "Infra": 5,
+      "Commodities": 8,
+      "PSE": 12
+    },
+    {
+      "Stock Name": "Power Grid.",
+      "Group": "INFRA",
+      "Column2": "POWERGRID",
+      "Energy": 11,
+      "Infra": 4,
+      "PSE": 11
+    },
+    {
+      "Stock Name": "Oil & Natural Gas",
+      "Group": "INFRA",
+      "Column2": "ONGC",
+      "Energy": 11,
+      "Infra": 4,
+      "Commodities": 6,
+      "PSE": 12,
+      "Oil&Gas": 6
+    },
+    {
+      "Stock Name": "Bharat Petroleum",
+      "Group": "INFRA",
+      "Column2": "BPCL",
+      "Energy": 10,
+      "Infra": 4,
+      "Commodities": 5,
+      "PSE": 6,
+      "Oil&Gas": 3
+    },
+    {
+      "Stock Name": "Coal India Ltd.",
+      "Group": "OTHERS",
+      "Column2": "COALINDIA",
+      "Metal": 21,
+      "Commodities": 5,
+      "PSE": 11
+    },
+    {
+      "Stock Name": "Tata Steel",
+      "Group": "OTHERS",
+      "Column2": "TATASTEEL",
+      "Metal": 16,
+      "Commodities": 5
+    },
+    {
+      "Stock Name": "Hindalco Industries",
+      "Group": "OTHERS",
+      "Column2": "HINDALCO",
+      "Metal": 15
+    },
+    {
+      "Stock Name": "JSW Steel",
+      "Group": "OTHERS",
+      "Column2": "JSWSTEEL",
+      "Metal": 13
+    },
+    {
+      "Stock Name": "Larsen and Toubro",
+      "Group": "INFRA",
+      "Column2": "LT",
+      "Infra": 14
+    },
+    {
+      "Stock Name": "Bharti Airtel",
+      "Group": "OTHERS",
+      "Column2": "BHARTIARTL",
+      "Infra": 8,
+      "Consumption": 10,
+      "ServiceSector": 5
+    },
+    {
+      "Stock Name": "Asian Paints",
+      "Group": "OTHERS",
+      "Column2": "ASIANPAINT",
+      "Consumption": 9
+    },
+    {
+      "Stock Name": "Titan Company",
+      "Group": "OTHERS",
+      "Column2": "TITAN",
+      "Consumption": 5
+    },
+    {
+      "Stock Name": "UltraTech Cement",
+      "Group": "INFRA",
+      "Column2": "ULTRACEMCO",
+      "Infra": 4,
+      "Commodities": 8
+    },
+    {
+      "Stock Name": "Grasim Industries",
+      "Group": "INFRA",
+      "Column2": "GRASIM",
+      "Commodities": 5
+    },
+    {
+      "Stock Name": "Adani Ports",
+      "Group": "INFRA",
+      "Column2": "ADANIPORTS"
+    },
+    {
+      "Stock Name": "Tata Consumer Products",
+      "Group": "OTHERS",
+      "Column2": "TATACONSUM",
+      "Consumption": 2
+    },
+    {
+      "Stock Name": "Apollo Hospitals Enterprise",
+      "Group": "OTHERS",
+      "Column2": "APPOLOHOSP",
+      "HealthCare": 7
+    },
+    {
+      "Stock Name": "UPL",
+      "Group": "OTHERS",
+      "Column2": "UPL",
+      "Commodities": 5
+    },
+    {
+      "Stock Name": "Shree Cement",
+      "Group": "INFRA",
+      "Column2": "SHREECEM",
+      "Commodities": 5
+    }
+  ]
+}
